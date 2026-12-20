@@ -1,177 +1,131 @@
-<p align="center">
-<img src="doc/LF_DataPrepKit_Logotype_Positive.png#gh-light-mode-only" width="50%" />
-<img src="doc/LF_DataPrepKit_Logotype_Negative.png#gh-dark-mode-only" width="50%" />
-</p>
+# Data Prep Kit
 
-<div align="center">
+**Dobromir Iliev’s fork of [Data Prep Kit](https://github.com/data-prep-kit/data-prep-kit)**, an LF AI & Data project started at IBM Research. The toolkit turns documents and source code into datasets for search, retrieval and language model training.
 
-[![arXiv](https://img.shields.io/badge/arXiv-2409.18164-b31b1b.svg)](https://arxiv.org/abs/2409.18164)
-[![Docs](https://img.shields.io/badge/docs-live-brightgreen)](https://data-prep-kit.github.io/data-prep-kit/)
-[![PyPI version](https://img.shields.io/pypi/v/data-prep-toolkit-transforms)](https://pypi.org/project/data-prep-toolkit-transforms/)
-[![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://github.com/pre-commit/pre-commit)
-[![Apache 2.0](https://img.shields.io/github/license/data-prep-kit/data-prep-kit)](https://opensource.org/license/apache-2-0)
-[![GitHub Issues](https://img.shields.io/github/issues/kylelobo/The-Documentation-Compendium.svg)](https://github.com/data-prep-kit/data-prep-kit/issues)
-  [![GitHub Pull Requests](https://img.shields.io/github/issues-pr/kylelobo/The-Documentation-Compendium.svg)](https://github.com/data-prep-kit/data-prep-kit/pulls)
-  [![LF AI & Data](https://img.shields.io/badge/LF%20AI%20%26%20Data-003778?logo=linuxfoundation&logoColor=fff&color=0094ff&labelColor=003778)](https://lfaidata.foundation/projects/)
-  [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/10250/badge)](https://www.bestpractices.dev/projects/10250)
+[**Python notebook**](examples/pdf-processing-1/pdf_processing_1_python.ipynb) · [Ray notebook](examples/pdf-processing-1/pdf_processing_1_ray.ipynb) · [Transform catalog](#table) · [Upstream documentation](https://data-prep-kit.github.io/data-prep-kit/)
 
-  </div>
+[![Six PDFs enter the example. Duplicate checks combine three Earth documents. Quality filters remove spam and placeholder text, leaving Earth and Mars.](doc/visuals/pdf-workflow.svg)](examples/pdf-processing-1/README.md)
 
-Data Prep Kit accelerates unstructured data preparation for LLM app developers. Developers can use Data Prep Kit to cleanse, transform, and enrich use case-specific unstructured data to pre-train LLMs, fine-tune LLMs, instruct-tune LLMs, or build [Retrieval Augmented Generation (RAG)](https://github.com/data-prep-kit/data-prep-kit/blob/dev/examples/rag-html-1/README.md) applications for LLMs
+The [PDF example](examples/pdf-processing-1) starts with six files. One Earth document is an exact copy and another differs by a word. After duplicate checks and quality filters, the example keeps one Earth document and one Mars document.
 
-Data Prep Kit can readily scale from a commodity laptop all the way to data center scale.
+## Getting started <a name="gettingstarted"></a>
 
+Read the [Python walkthrough](examples/pdf-processing-1/pdf_processing_1_python.ipynb) alongside the [six sample PDFs](examples/data-files/pdf-processing-1). The same pipeline is available [on Ray](examples/pdf-processing-1/pdf_processing_1_ray.ipynb).
 
-## Features <a name = "features"></a>
-
-- The kit provides a growing set of [modules/transforms](#table) targeting laptop-scale to datacenter-scale processing.
-- The data modalities supported _today_ are: Natural Language and Code.
-- The modules are built on common frameworks for Python, Ray and Spark runtimes for scaling up data processing.
-- The kit provides a framework for developing custom transforms for processing parquet files. 
-- The kit uses [Kubeflow Pipelines](https://www.kubeflow.org/docs/components/pipelines/v1/introduction/)-based [workflow automation](kfp/doc/simple_transform_pipeline.md).
-
+| Stage | What changes |
+| --- | --- |
+| [Extract](transforms/language/docling2parquet/README.md) | Docling reads the PDFs into Parquet records with text and file metadata. |
+| [Identify](transforms/universal/doc_id/README.md) | Document IDs let later stages refer to each record. |
+| [Exact](transforms/universal/ededup/README.md) and [fuzzy](transforms/universal/fdedup/README.md) matching | Identical copies are removed first. A similarity check then catches near copies. |
+| [Score quality](transforms/language/doc_quality/README.md) | The notebook uses quality columns to filter out spam and placeholder text. |
 
 ## Installation
 
-The latest version of the Data Prep Kit is available on PyPi for Python 3.10, 3.11 and 3.12. It can be installed using: 
+For a first transform, open the [Colab notebook](examples/notebooks/Run_your_first_transform_colab.ipynb) or [run it in Colab](https://colab.research.google.com/github/dobromiriiliev/data-prep-kit/blob/dev/examples/notebooks/Run_your_first_transform_colab.ipynb). See the [Colab guide](doc/google-colab.md) for runtime setup.
+
+Install the published transforms in a fresh Python environment.
 
 ```bash
-pip install 'data-prep-toolkit-transforms[all]'
+python -m pip install 'data-prep-toolkit-transforms[all]'
 ```
 
-This will install all available transforms. 
+This installs the published package. For the notebook in this checkout, see its [environment instructions](examples/pdf-processing-1/README.md) and [pinned dependencies](examples/pdf-processing-1/requirements.txt).
 
-For guidance on creating the virtual environment for installing the data prep kit, click [here](doc/quick-start/quick-start.md).
+## Features
 
-## &#x1F680; Getting Started <a name = "gettingstarted"></a>
+The [examples](examples) combine transforms into pipelines for tasks such as [retrieval over HTML](examples/rag-html-1/README.md). Runtimes include Python, Ray and Spark. Some examples use [Kubeflow Pipelines](kfp/doc/simple_transform_pipeline.md) for orchestration.
 
-### Fastest way to experience Data Prep Kit
-
-With no setup necessary, let's use a Google Colab friendly notebook to try Data Prep Kit. This is a simple transform to extract content from PDF files: [examples/notebooks/Run_your_first_transform_colab.ipynb](examples/notebooks/Run_your_first_transform_colab.ipynb)  | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/data-prep-kit/data-prep-kit/blob/dev/examples/notebooks/Run_your_first_transform_colab.ipynb). ([Here](doc/google-colab.md) are some tips for running Data Prep Kit transforms on Google Colab. For this simple example, these tips are either already taken care of, or are not needed.)  The same notebook can be downloaded and run on the local machine, without cloning the repo or any other setup. 
-
-### Examples
-
-Now that you have run a single transform, the next step is to explore how to put these transforms 
-together to run a data prep pipeline for end to end real enterprise use cases like fine-tuning a model or building a RAG application. 
-
-We have a complete set of data processing [recipes](examples) for such use cases. 
-
-We also have [a developer tutorial](doc/quick-start/contribute-your-own-transform.md) for contributing a new transform to the kit. 
-
-For advanced users, [here](ADVANCED.md) is more information for adding your own transform, 
-running transforms from the command line, scaling and automation and more. 
-Also, repository structure and use are discussed [here](doc/repo.md).
-
-### Using HuggingFace data files 
-
-All the transforms in the kit include small sample data files for testing, but advanced users who want to download real data files from HuggingFace and use them in testing, can refer to [this](ADVANCED.md#using-data-from-huggingface). 
-
+[Quick start](doc/quick-start/quick-start.md) · [Build a transform](doc/quick-start/contribute-your-own-transform.md) · [Advanced usage](ADVANCED.md) · [Hugging Face datasets](ADVANCED.md#huggingface) · [Repository guide](doc/repo.md)
 
 ## Supported data transforms <a name="table"></a>
 
 <details>
-      <summary>Click to expand for detailed list of transforms.</summary>
+<summary>Compare runtime support for each transform in this fork</summary>
 
-The matrix below shows the the combination of modules and supported runtimes. All the modules can be accessed [here](transforms) and can be combined to form data processing pipelines, as shown in the [examples](examples) folder. 
-
-| Modules                                                                              |    Python-only     |        Ray         |       Spark        |     KFP on Ray     |
-|:-------------------------------------------------------------------------------------|:------------------:|:------------------:|:------------------:|:------------------:|
-| **Data Ingestion**                                                                   |                    |                    |                    |                    |
-| [Code (from zip) to Parquet](transforms/code/code2parquet/README.md) | :white_check_mark: | :white_check_mark: |                    | :white_check_mark: |
-| [Docling to Parquet](transforms/language/docling2parquet/README.md)                 | :white_check_mark: | :white_check_mark: |                    | :white_check_mark: |
-| [HTML to Parquet](transforms/language/html2parquet/README.md)               | :white_check_mark: | :white_check_mark: |                    | :white_check_mark: |
-| [Web to Parquet](transforms/universal/web2parquet/README.md)                | :white_check_mark: |                    |                    |                |         
-| **Universal (Code & Language)**                                                      |                    |                    |                    |                    | 
-| [Exact dedup filter](transforms/universal/ededup/README.md)                      | :white_check_mark: | :white_check_mark: |                    | :white_check_mark: |
-| [Fuzzy dedup filter](transforms/universal/fdedup/README.md)                      | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
-| [Unique ID annotation](transforms/universal/doc_id/README.md)                    | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
-| [Filter on annotations](transforms/universal/filter/README.md)                   | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
-| [Profiler](transforms/universal/profiler/README.md)                       | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
-| [Resize](transforms/universal/resize/README.md)                           | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
-| [Hate, Abuse, Profanity (HAP)](transforms/universal/hap/README.md)               | :white_check_mark: | :white_check_mark: |                    | :white_check_mark: |
-| [Tokenizer](transforms/universal/tokenization/README.md)                         | :white_check_mark: | :white_check_mark: |                    | :white_check_mark: |
-| [Tokenization2Arrow](transforms/universal/tokenization2arrow/README.md)                         | :white_check_mark: | :white_check_mark: | 
-| [Repetition removal](transforms/universal/rep_removal/README.md)                         | :white_check_mark: | :white_check_mark: |                   |  |
-| [Bloom filter](transforms/universal/bloom/README.md)                         | :white_check_mark: |  |                    |  |
-| [Collapse(column concatenation)](transforms/universal/collapse/README.md)                         | :white_check_mark: | :white_check_mark: |                    | :white_check_mark: |
-| [Blocklist](transforms/universal/blocklist/README.md)                         | :white_check_mark: |  :white_check_mark: |                    | :white_check_mark: |
-**Language-only**                                                                    |                    |                    |                    |                    |
-| [Language identification](transforms/language/lang_id/README.md)              | :white_check_mark: | :white_check_mark: |                    | :white_check_mark: |
-| [Document quality](transforms/language/doc_quality/README.md)                 | :white_check_mark: | :white_check_mark: |                    | :white_check_mark: |
-| [Document chunking for RAG](transforms/language/doc_chunk/README.md)          | :white_check_mark: | :white_check_mark: |                    | :white_check_mark: |
-| [Text encoder](transforms/language/text_encoder/README.md)                    | :white_check_mark: | :white_check_mark: |                    | :white_check_mark: |
-| [PII Annotator/Redactor](transforms/language/pii_redactor/README.md)          | :white_check_mark: | :white_check_mark: |                    | :white_check_mark: |
-| [Similarity](transforms/language/similarity/README.md)                        | :white_check_mark: |                    |                    |                    |  |
-| [GneissWeb classification](transforms/language/gneissweb_classification/README.md)          | :white_check_mark: | :white_check_mark: |                    |  |
-| [Readability scores](transforms/language/readability/README.md)          | :white_check_mark: | :white_check_mark: |                    |  |
-| [Extreme tokenized annotation](transforms/language/extreme_tokenized/README.md)          | :white_check_mark: | :white_check_mark: |                    |  |
-| [ML Filter](transforms/language/ml_filter/README.md)                         | :white_check_mark: | :white_check_mark: |                    | :white_check_mark: |
-| [ML Enrichment(quality annotation)](transforms/language/enrichment/README.md)                         | :white_check_mark: | :white_check_mark: |                    | :white_check_mark: |
-**Code-only**                                                                         |                    |                     |             |                    |
-| [Programming language annotation](transforms/code/proglang_select/README.md)  | :white_check_mark: | :white_check_mark: |                    | :white_check_mark: |
-| [Code quality annotation](transforms/code/code_quality/README.md)             | :white_check_mark: | :white_check_mark: |                    | :white_check_mark: |
-| [Malware annotation](transforms/code/malware/python/README.md)                       | :white_check_mark: | :white_check_mark: |                    | :white_check_mark: |
-| [Header cleanser](transforms/code/header_cleanser/python/README.md)                  | :white_check_mark: | :white_check_mark: |                    | :white_check_mark: |
-| [Semantic file ordering](transforms/code/repo_level_ordering/ray/README.md)          |                    | :white_check_mark: |                    |                    |
-| [License Select Annotation](transforms/code/license_select/README.md)         | :white_check_mark: | :white_check_mark: |                    | :white_check_mark: |
-| [Code profiler](transforms/code/code_profiler/README.md)                             | :white_check_mark: | :white_check_mark: |                    |  |
+| Modules | Python-only | Ray | Spark | KFP on Ray |
+| :------------------------------------------------------------------------------------- | :------------------: | :------------------: | :------------------: | :------------------: |
+| **Data Ingestion** |  |  |  |  |
+| [Code (from zip) to Parquet](transforms/code/code2parquet/README.md) | ✓ | ✓ |  | ✓ |
+| [Docling to Parquet](transforms/language/docling2parquet/README.md) | ✓ | ✓ |  | ✓ |
+| [HTML to Parquet](transforms/language/html2parquet/README.md) | ✓ | ✓ |  | ✓ |
+| [Web to Parquet](transforms/universal/web2parquet/README.md) | ✓ |  |  |  |
+| **Universal (Code & Language)** |  |  |  |  |
+| [Exact dedup filter](transforms/universal/ededup/README.md) | ✓ | ✓ |  | ✓ |
+| [Fuzzy dedup filter](transforms/universal/fdedup/README.md) | ✓ | ✓ | ✓ | ✓ |
+| [Unique ID annotation](transforms/universal/doc_id/README.md) | ✓ | ✓ | ✓ | ✓ |
+| [Filter on annotations](transforms/universal/filter/README.md) | ✓ | ✓ | ✓ | ✓ |
+| [Profiler](transforms/universal/profiler/README.md) | ✓ | ✓ | ✓ | ✓ |
+| [Resize](transforms/universal/resize/README.md) | ✓ | ✓ | ✓ | ✓ |
+| [Hate, Abuse, Profanity (HAP)](transforms/universal/hap/README.md) | ✓ | ✓ |  | ✓ |
+| [Tokenizer](transforms/universal/tokenization/README.md) | ✓ | ✓ |  | ✓ |
+| [Tokenization2Arrow](transforms/universal/tokenization2arrow/README.md) | ✓ | ✓ |  |  |
+| [Repetition removal](transforms/universal/rep_removal/README.md) | ✓ | ✓ |  |  |
+| [Bloom filter](transforms/universal/bloom/README.md) | ✓ |  |  |  |
+| [Collapse(column concatenation)](transforms/universal/collapse/README.md) | ✓ | ✓ |  | ✓ |
+| [Blocklist](transforms/universal/blocklist/README.md) | ✓ | ✓ |  | ✓ |
+| **Language-only** |  |  |  |  |
+| [Language identification](transforms/language/lang_id/README.md) | ✓ | ✓ |  | ✓ |
+| [Document quality](transforms/language/doc_quality/README.md) | ✓ | ✓ |  | ✓ |
+| [Document chunking for RAG](transforms/language/doc_chunk/README.md) | ✓ | ✓ |  | ✓ |
+| [Text encoder](transforms/language/text_encoder/README.md) | ✓ | ✓ |  | ✓ |
+| [PII Annotator/Redactor](transforms/language/pii_redactor/README.md) | ✓ | ✓ |  | ✓ |
+| [Similarity](transforms/language/similarity/README.md) | ✓ |  |  |  |
+| [GneissWeb classification](transforms/language/gneissweb_classification/README.md) | ✓ | ✓ |  |  |
+| [Readability scores](transforms/language/readability/README.md) | ✓ | ✓ |  |  |
+| [Extreme tokenized annotation](transforms/language/extreme_tokenized/README.md) | ✓ | ✓ |  |  |
+| [ML Filter](transforms/language/ml_filter/README.md) | ✓ | ✓ |  | ✓ |
+| [ML Enrichment(quality annotation)](transforms/language/enrichment/README.md) | ✓ | ✓ |  | ✓ |
+| **Code-only** |  |  |  |  |
+| [Programming language annotation](transforms/code/proglang_select/README.md) | ✓ | ✓ |  | ✓ |
+| [Code quality annotation](transforms/code/code_quality/README.md) | ✓ | ✓ |  | ✓ |
+| [Malware annotation](transforms/code/malware/README.md) | ✓ | ✓ |  | ✓ |
+| [Header cleanser](transforms/code/header_cleanser/README.md) | ✓ | ✓ |  | ✓ |
+| [Semantic file ordering](transforms/code/repo_level_order/README.md) |  | ✓ |  |  |
+| [License Select Annotation](transforms/code/license_select/README.md) | ✓ | ✓ |  | ✓ |
+| [Code profiler](transforms/code/code_profiler/README.md) | ✓ | ✓ |  |  |
 
 </details>
 
 ## Contributing
 
-Contributors are welcome to add new modules to expand to other data modalities as well as add runtime support for existing modules! Please read [this](CONTRIBUTING.md) for details.
+See the [contribution guide](CONTRIBUTING.md) and [maintainers](MAINTAINERS.md). For the upstream project, visit [discussions](https://github.com/data-prep-kit/data-prep-kit/discussions), [issues](https://github.com/data-prep-kit/data-prep-kit/issues) or [pull requests](https://github.com/data-prep-kit/data-prep-kit/pulls).
 
-## Get help and support
+[Release notes](release-notes.md) · [Papers and tutorials](resources.md) · [Granite models](https://huggingface.co/ibm-granite) · [GneissWeb](https://research.ibm.com/blog/gneissweb-for-granite-training)
 
-Please feel free to connect with us using the [discussion](https://github.com/data-prep-kit/data-prep-kit/discussions) section.
+## Citation <a name="citations"></a>
 
-## MAINTAINERS
+If you use the toolkit in research, cite the [Data Prep Kit paper](https://arxiv.org/abs/2409.18164).
 
-For a list of current maintainers, please [see](MAINTAINERS.md).
+<details>
+<summary>BibTeX</summary>
 
-## CHANGELOG 
-
-For the history of releases and changes, please [see](release-notes.md).
-
-## Resources
-
-[Papers, talks, presentations and tutorials](resources.md)
-
-[Granite open source LLM models](https://huggingface.co/ibm-granite) 
-
-[GneissWeb](https://research.ibm.com/blog/gneissweb-for-granite-training) 
-
-## Citation <a name = "citations"></a>
-
-If you use Data Prep Kit in your research, please cite our paper:
-
-```bash
+```bibtex
 @misc{wood2024dataprepkitgettingdataready,
-      title={Data-Prep-Kit: getting your data ready for LLM application development}, 
-      author={David Wood and Boris Lublinsky and Alexy Roytman and Shivdeep Singh 
-      and Constantin Adam and Abdulhamid Adebayo and Sungeun An and Yuan Chi Chang 
-      and Xuan-Hong Dang and Nirmit Desai and Michele Dolfi and Hajar Emami-Gohari 
-      and Revital Eres and Takuya Goto and Dhiraj Joshi and Yan Koyfman 
-      and Mohammad Nassar and Hima Patel and Paramesvaran Selvam and Yousaf Shah  
+      title={Data-Prep-Kit: getting your data ready for LLM application development},
+      author={David Wood and Boris Lublinsky and Alexy Roytman and Shivdeep Singh
+      and Constantin Adam and Abdulhamid Adebayo and Sungeun An and Yuan Chi Chang
+      and Xuan-Hong Dang and Nirmit Desai and Michele Dolfi and Hajar Emami-Gohari
+      and Revital Eres and Takuya Goto and Dhiraj Joshi and Yan Koyfman
+      and Mohammad Nassar and Hima Patel and Paramesvaran Selvam and Yousaf Shah
       and Saptha Surendran and Daiki Tsuzuku and Petros Zerfos and Shahrokh Daijavad},
       year={2024},
       eprint={2409.18164},
       archivePrefix={arXiv},
       primaryClass={cs.AI},
-      url={https://arxiv.org/abs/2409.18164}, 
+      url={https://arxiv.org/abs/2409.18164},
 }
 ```
+
+</details>
+
 ## License
 
-All source files must include a Copyright and License header. If you would like to see the detailed LICENSE click [here](LICENSE).
+[Apache License 2.0](LICENSE). All source files must include a copyright and license header.
 
 ## LF AI & Data
 
-Data Prep Kit is hosted as a project in the [LF AI & Data Foundation](https://lfaidata.foundation/projects/).
-
-### IBM ❤️ Open Source AI
-
-The project was started by the Data for AI Models team at IBM Research. 
+The Data for AI Models team at IBM Research started Data Prep Kit. The [LF AI & Data Foundation](https://lfaidata.foundation/projects/) hosts the project.
 
 Copyright © Data Prep Kit Framework - a Series of LF Projects, LLC.
+
+[Upstream repository](https://github.com/data-prep-kit/data-prep-kit) · [Dobromir Iliev’s IBM work](https://dobromiriiliev.github.io/#project-ibm)
