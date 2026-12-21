@@ -129,3 +129,23 @@ The Data for AI Models team at IBM Research started Data Prep Kit. The [LF AI & 
 Copyright © Data Prep Kit Framework - a Series of LF Projects, LLC.
 
 [Upstream repository](https://github.com/data-prep-kit/data-prep-kit) · [Dobromir Iliev’s IBM work](https://dobromiriiliev.github.io/#project-ibm)
+
+<!-- dobi-readme:v2 0df8024bd8ad8b5cd82e599e9d2b85790b288a82 89740ffb829925fc7d3658fc80030baab328819443b2ef74d8b0165d55154ed4 -->
+
+## Feature walkthrough
+
+What makes two PDFs duplicates? This example from Data Prep Kit checks identical text first, then looks for near matches.
+
+[Python notebook](examples/pdf-processing-1/pdf_processing_1_python.ipynb) · [Ray notebook](examples/pdf-processing-1/pdf_processing_1_ray.ipynb) · [Portfolio](https://dobromiriiliev.github.io/)
+
+[![Six PDFs become five after exact deduplication, four after fuzzy deduplication and two after quality checks.](docs/visuals/feature-guide.svg)](examples/pdf-processing-1/pdf_processing_1_python.ipynb)
+
+The notebook writes the two surviving records to clean_docs.parquet.
+
+### How it works
+
+**Keep one Earth document** · The Earth file and its exact copy share a document hash. The fuzzy pass catches a third version with a one-word change.
+
+**Filter on content** · The quality checks flag spam and placeholder text separately. After both filters, Earth and Mars remain.
+
+<!-- /dobi-readme -->
