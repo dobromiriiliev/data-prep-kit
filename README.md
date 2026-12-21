@@ -1,16 +1,16 @@
 # Data Prep Kit
 
-**Dobromir Iliev’s fork of [Data Prep Kit](https://github.com/data-prep-kit/data-prep-kit)**, an LF AI & Data project started at IBM Research. The toolkit turns documents and source code into datasets for search, retrieval and language model training.
+This is my fork of [Data Prep Kit](https://github.com/data-prep-kit/data-prep-kit), an LF AI & Data project started at IBM Research. I wrote this guide to trace the upstream PDF example from **six input files to two documents** using the Python and Ray notebooks.
 
-[**Python notebook**](examples/pdf-processing-1/pdf_processing_1_python.ipynb) · [Ray notebook](examples/pdf-processing-1/pdf_processing_1_ray.ipynb) · [Transform catalog](#table) · [Upstream documentation](https://data-prep-kit.github.io/data-prep-kit/)
+[**Python notebook**](examples/pdf-processing-1/pdf_processing_1_python.ipynb) · [Ray notebook](examples/pdf-processing-1/pdf_processing_1_ray.ipynb) · [Transform catalog](#table) · [Upstream documentation](https://data-prep-kit.github.io/data-prep-kit/) · [Portfolio](https://dobromiriiliev.github.io/#project-prep-kit)
 
 [![Six PDFs enter the example. Duplicate checks combine three Earth documents. Quality filters remove spam and placeholder text, leaving Earth and Mars.](doc/visuals/pdf-workflow.svg)](examples/pdf-processing-1/README.md)
 
-The [PDF example](examples/pdf-processing-1) starts with six files. One Earth document is an exact copy and another differs by a word. After duplicate checks and quality filters, the example keeps one Earth document and one Mars document.
+The [sample folder](examples/data-files/pdf-processing-1) includes three versions of an Earth document. One is an exact copy and a third differs by a single word. The two duplicate checks leave four records. Filtering spam and placeholder text leaves **Earth and Mars**.
 
 ## Getting started <a name="gettingstarted"></a>
 
-Read the [Python walkthrough](examples/pdf-processing-1/pdf_processing_1_python.ipynb) alongside the [six sample PDFs](examples/data-files/pdf-processing-1). The same pipeline is available [on Ray](examples/pdf-processing-1/pdf_processing_1_ray.ipynb).
+Open the [PDF example](examples/pdf-processing-1) and compare the intermediate Parquet records in the [Python walkthrough](examples/pdf-processing-1/pdf_processing_1_python.ipynb) with the [Ray version](examples/pdf-processing-1/pdf_processing_1_ray.ipynb).
 
 | Stage | What changes |
 | --- | --- |
@@ -128,7 +128,7 @@ The Data for AI Models team at IBM Research started Data Prep Kit. The [LF AI & 
 
 Copyright © Data Prep Kit Framework - a Series of LF Projects, LLC.
 
-[Upstream repository](https://github.com/data-prep-kit/data-prep-kit) · [Dobromir Iliev’s IBM work](https://dobromiriiliev.github.io/#project-ibm)
+[Upstream repository](https://github.com/data-prep-kit/data-prep-kit) · [Fork maintained by Dobromir Iliev](https://github.com/dobromiriiliev) · [My IBM internship](https://dobromiriiliev.github.io/#project-ibm)
 
 <!-- dobi-readme:v2 0df8024bd8ad8b5cd82e599e9d2b85790b288a82 89740ffb829925fc7d3658fc80030baab328819443b2ef74d8b0165d55154ed4 -->
 
